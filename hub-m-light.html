@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЦЕЛЬ - хаб (смартфон, светлая неон)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:#FBF9FF; color:#1D1230; min-height:100vh; width:430px; }
+  .hero { min-height:46vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; padding:28px 22px;
+    background: radial-gradient(560px 420px at 50% 115%, rgba(255,45,120,.2), transparent 72%),
+                radial-gradient(420px 340px at 6% 0%, rgba(124,31,214,.15), transparent 70%),
+                radial-gradient(400px 320px at 96% 2%, rgba(14,165,233,.13), transparent 70%),
+                linear-gradient(180deg,#FBF9FF,#EDE2FA); }
+  .kicker { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#7C1FD6; opacity:.95; }
+  .logo { width:min(86%, 380px); height:auto; }
+  .tag { font-size:14px; color:#43305E; opacity:.96; text-align:center; max-width:320px; line-height:1.5; }
+  .cta { margin-top:4px; padding:11px 30px; border-radius:999px; font-size:14px; font-weight:700; color:#fff;
+    background:linear-gradient(90deg,#E4128A,#7C1FD6); box-shadow:0 6px 24px rgba(228,18,138,.45), 0 2px 10px rgba(124,31,214,.3); }
+  .pills { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:2px; }
+  .pill { padding:5px 12px; border-radius:999px; font-size:11px; font-weight:600; border:1px solid; background:#fff; }
+  .p1 { color:#0B6B62; border-color:rgba(11,107,98,.45); }
+  .p2 { color:#8A5306; border-color:rgba(138,83,6,.45); }
+  .p3 { color:#1A3FB8; border-color:rgba(26,63,184,.45); }
+  .band { display:flex; align-items:center; gap:16px; padding:20px 20px 24px; position:relative; }
+  .band.cut-a { clip-path:polygon(0 14px, 100% 0, 100% 100%, 0 100%); margin-top:-14px; }
+  .band.cut-b { clip-path:polygon(0 0, 100% 14px, 100% 100%, 0 100%); margin-top:-14px; }
+  .bar { width:6px; align-self:stretch; border-radius:4px; }
+  .txt { flex:1; min-width:0; }
+  .lab { font-size:10px; letter-spacing:3px; text-transform:uppercase; opacity:.62; }
+  .txt h2 { font-size:26px; font-weight:800; letter-spacing:1px; line-height:1.1; margin-top:4px; }
+  .txt p { margin-top:6px; font-size:13px; opacity:.84; line-height:1.5; }
+  .status { padding:5px 10px; border-radius:999px; font-size:10px; font-weight:700; letter-spacing:1px; border:1px solid; white-space:nowrap; }
+  .teal { background:linear-gradient(180deg,#D8F8F1,#AFF0E5); }
+  .teal .bar { background:linear-gradient(180deg,#2DD4BF,#0D9488); box-shadow:0 0 16px rgba(13,148,136,.6); }
+  .teal h2 { color:#0B6B62; }
+  .teal .status { color:#0B6B62; border-color:rgba(11,107,98,.5); background:rgba(11,107,98,.08); }
+  .amber { background:linear-gradient(180deg,#FDEEB8,#FAE08A); }
+  .amber .bar { background:linear-gradient(180deg,#FBBF24,#D97706); box-shadow:0 0 16px rgba(217,119,6,.55); }
+  .amber h2 { color:#8A5306; }
+  .amber .status { color:#8A5306; border-color:rgba(138,83,6,.5); background:rgba(138,83,6,.08); }
+  .blue { background:linear-gradient(180deg,#DCEBFE,#BED7FD); }
+  .blue .bar { background:linear-gradient(180deg,#60A5FA,#2563EB); box-shadow:0 0 16px rgba(37,99,235,.5); }
+  .blue h2 { color:#1A3FB8; }
+  .blue .status { color:#1A3FB8; border-color:rgba(26,63,184,.5); background:rgba(26,63,184,.07); }
+  .soon { padding:18px 20px 22px; background:#F6F1FD; border-top:1px solid rgba(20,10,40,.1); }
+  .slab { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:#7C1FD6; opacity:.85; }
+  .schips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .chip { padding:5px 12px; border-radius:999px; font-size:11px; font-weight:600; border:1px solid; background:#fff; }
+  .c1 { color:#7C1FD6; border-color:rgba(124,31,214,.4); }
+  .c2 { color:#D0107A; border-color:rgba(208,16,122,.4); }
+  .c3 { color:#0284C7; border-color:rgba(2,132,199,.4); }
+  .c4 { color:#A16207; border-color:rgba(161,98,7,.4); }
+  .c5 { color:#0F766E; border-color:rgba(15,118,110,.4); }
+  .chip { transition:background .18s, border-color .18s, box-shadow .18s; }
+  a.chip { text-decoration:none; cursor:pointer; }
+  .c1:hover { background:rgba(124,31,214,.14); border-color:rgba(124,31,214,.95); box-shadow:0 0 14px rgba(124,31,214,.25); }
+  .c2:hover { background:rgba(208,16,122,.14); border-color:rgba(208,16,122,.95); box-shadow:0 0 14px rgba(208,16,122,.25); }
+  .c3:hover { background:rgba(2,132,199,.14); border-color:rgba(2,132,199,.95); box-shadow:0 0 14px rgba(2,132,199,.25); }
+  .c4:hover { background:rgba(161,98,7,.14); border-color:rgba(161,98,7,.95); box-shadow:0 0 14px rgba(161,98,7,.25); }
+  .c5:hover { background:rgba(15,118,110,.14); border-color:rgba(15,118,110,.95); box-shadow:0 0 14px rgba(15,118,110,.25); }
+  footer { padding:14px 20px 20px; font-size:11px; opacity:.6; background:#FBF9FF; border-top:1px solid rgba(20,10,40,.1); text-align:center; }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <div class="kicker">Личная экосистема самоконтроля</div>
+    <svg class="logo" viewBox="75 320 1300 450" role="img" aria-label="ЦЕЛЬ">
+      <defs>
+        <linearGradient id="gHeroML" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="670">
+          <stop offset="0" stop-color="#7A1FD8"/>
+          <stop offset="0.45" stop-color="#E4128A"/>
+          <stop offset="1" stop-color="#AD0B62"/>
+        </linearGradient>
+        <filter id="softHeroML" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="14"/>
+        </filter>
+        <g id="heroLettersML">
+          <path d="M100 350 L158 350 L158 600 L312 600 L312 350 L370 350 L370 660 L100 660 Z M312 660 L370 660 L470 740 L410 740 Z"/>
+          <path d="M470 350 L670 350 L670 408 L528 408 L528 471 L640 471 L640 529 L528 529 L528 592 L670 592 L670 650 L470 650 Z"/>
+          <path d="M860 350 L1046 350 L1046 650 L988 650 L988 408 L896 408 L804 650 L746 650 Z"/>
+          <path fill-rule="evenodd" d="M1136 350 L1194 350 L1194 460 L1350 460 L1350 650 L1136 650 Z M1194 510 L1300 510 L1300 600 L1194 600 Z"/>
+        </g>
+      </defs>
+      <use href="#heroLettersML" fill="#0EA5E9" opacity="0.35" filter="url(#softHeroML)" transform="translate(8 5)"/>
+      <use href="#heroLettersML" fill="#FF2D78" opacity="0.4" filter="url(#softHeroML)" transform="translate(-8 3)"/>
+      <use href="#heroLettersML" fill="url(#gHeroML)" stroke="rgba(30,8,50,0.2)" stroke-width="1.5"/>
+    </svg>
+    <p class="tag">Деньги, привычки, долги и планы - в одном окне. Без регистрации: данные остаются только у тебя</p>
+    <span class="cta">Открыть хаб →</span>
+    <div class="pills"><span class="pill p1">Траты</span><span class="pill p2">Привычки</span><span class="pill p3">+5 в разработке</span></div>
+  </section>
+  <section class="band teal cut-a">
+    <div class="bar"></div>
+    <div class="txt"><div class="lab">Приложение 01</div><h2>Траты</h2><p>Трата за 3 секунды: категории, динамика, честные итоги месяца</p></div>
+    <span class="status">Доступно</span>
+  </section>
+  <section class="band amber cut-b">
+    <div class="bar"></div>
+    <div class="txt"><div class="lab">Приложение 02</div><h2>Привычки</h2><p>Гибкие повторы, месяц на экране, напоминания. Результат за 21 день</p></div>
+    <span class="status">Новое</span>
+  </section>
+  <section class="band blue cut-a">
+    <div class="bar"></div>
+    <div class="txt"><div class="lab">Приложение 03</div><h2>Долговой аудит</h2><p>Все долги на одной карте и план закрытия. Метод лавины</p></div>
+    <span class="status">Скоро</span>
+  </section>
+  <section class="soon">
+    <div class="slab">Скоро в ЦЕЛИ</div>
+    <div class="schips">
+      <a class="chip c1" href="https://mikhailvoronkov777-design.github.io/konverter/" target="_blank" rel="noopener">Конвертеры валют и мер</a>
+      <span class="chip c2">Планировщик поездок</span>
+      <span class="chip c3">Камера-переводчик</span>
+      <span class="chip c4">Текст-в-речь</span>
+      <span class="chip c5">Умные покупки</span>
+    </div>
+  </section>
+  <footer>ЦЕЛЬ © 2026 - данные остаются только у тебя</footer>
+</body>
+</html>

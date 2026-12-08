@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ЦЕЛЬ - хаб приложений (колонки, светлая неон)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body { font-family:'Segoe UI', Arial, sans-serif; color:#1D1230; background:#FBF9FF; display:flex; flex-direction:column; }
+  main { flex:1; display:flex; min-height:0; }
+  .col { flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:42px 36px; position:relative; }
+  .col + .col { border-left:1px solid rgba(20,10,40,.12); }
+  .hero { flex:1.4; background:
+    radial-gradient(560px 420px at 50% 114%, rgba(255,45,120,.22), transparent 70%),
+    radial-gradient(480px 380px at 8% 0%, rgba(124,31,214,.16), transparent 70%),
+    radial-gradient(440px 360px at 96% 4%, rgba(14,165,233,.14), transparent 70%),
+    linear-gradient(180deg,#FBF9FF,#EDE2FA);
+    justify-content:center; align-items:center; text-align:center; gap:16px; }
+  .kicker { font-size:13px; letter-spacing:5px; text-transform:uppercase; color:#7C1FD6; opacity:.95; }
+  .logo { width:88%; max-width:540px; height:auto; }
+  .tag { font-size:17px; color:#43305E; opacity:.96; max-width:430px; line-height:1.5; }
+  .cta { margin-top:6px; padding:12px 34px; border-radius:999px; font-size:16px; font-weight:700; letter-spacing:.5px;
+    color:#fff; background:linear-gradient(90deg,#E4128A,#7C1FD6); box-shadow:0 6px 28px rgba(228,18,138,.45), 0 2px 12px rgba(124,31,214,.35); }
+  .lab { font-size:12px; letter-spacing:4px; text-transform:uppercase; opacity:.62; }
+  .name { font-size:44px; font-weight:800; letter-spacing:1px; margin-top:8px; line-height:1.05; }
+  .desc { font-size:16px; opacity:.86; line-height:1.55; }
+  .status { align-self:flex-start; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:1px; border:1px solid; }
+  .teal { background:linear-gradient(180deg,#D8F8F1,#AFF0E5); }
+  .teal .name { color:#0B6B62; } .teal .status { color:#0B6B62; border-color:rgba(11,107,98,.5); background:rgba(11,107,98,.08); }
+  .teal::before, .amber::before, .blue::before { content:''; position:absolute; left:0; top:0; bottom:0; width:6px; }
+  .teal::before { background:linear-gradient(180deg,#2DD4BF,#0D9488); box-shadow:0 0 20px rgba(13,148,136,.6); }
+  .amber { background:linear-gradient(180deg,#FDEEB8,#FAE08A); }
+  .amber .name { color:#8A5306; } .amber .status { color:#8A5306; border-color:rgba(138,83,6,.5); background:rgba(138,83,6,.08); }
+  .amber::before { background:linear-gradient(180deg,#FBBF24,#D97706); box-shadow:0 0 20px rgba(217,119,6,.55); }
+  .blue { background:linear-gradient(180deg,#DCEBFE,#BED7FD); }
+  .blue .name { color:#1A3FB8; } .blue .status { color:#1A3FB8; border-color:rgba(26,63,184,.5); background:rgba(26,63,184,.07); }
+  .blue::before { background:linear-gradient(180deg,#60A5FA,#2563EB); box-shadow:0 0 20px rgba(37,99,235,.5); }
+  .road { height:66px; display:flex; align-items:center; gap:10px; padding:0 36px; background:#F6F1FD; border-top:1px solid rgba(20,10,40,.12); }
+  .rlab { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#7C1FD6; opacity:.8; margin-right:8px; white-space:nowrap; }
+  .chip { padding:6px 13px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid; white-space:nowrap; background:#fff; }
+  .c1 { color:#7C1FD6; border-color:rgba(124,31,214,.4); }
+  .c2 { color:#D0107A; border-color:rgba(208,16,122,.4); }
+  .c3 { color:#0284C7; border-color:rgba(2,132,199,.4); }
+  .c4 { color:#A16207; border-color:rgba(161,98,7,.4); }
+  .c5 { color:#0F766E; border-color:rgba(15,118,110,.4); }
+  .chip { transition:background .18s, border-color .18s, box-shadow .18s; }
+  a.chip { text-decoration:none; cursor:pointer; }
+  .c1:hover { background:rgba(124,31,214,.14); border-color:rgba(124,31,214,.95); box-shadow:0 0 14px rgba(124,31,214,.25); }
+  .c2:hover { background:rgba(208,16,122,.14); border-color:rgba(208,16,122,.95); box-shadow:0 0 14px rgba(208,16,122,.25); }
+  .c3:hover { background:rgba(2,132,199,.14); border-color:rgba(2,132,199,.95); box-shadow:0 0 14px rgba(2,132,199,.25); }
+  .c4:hover { background:rgba(161,98,7,.14); border-color:rgba(161,98,7,.95); box-shadow:0 0 14px rgba(161,98,7,.25); }
+  .c5:hover { background:rgba(15,118,110,.14); border-color:rgba(15,118,110,.95); box-shadow:0 0 14px rgba(15,118,110,.25); }
+</style>
+</head>
+<body>
+  <main>
+    <section class="col hero">
+      <div class="kicker">Личная экосистема самоконтроля</div>
+      <svg class="logo" viewBox="75 320 1300 450" role="img" aria-label="ЦЕЛЬ">
+        <defs>
+          <linearGradient id="gHeroL" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="670">
+            <stop offset="0" stop-color="#7A1FD8"/>
+            <stop offset="0.45" stop-color="#E4128A"/>
+            <stop offset="1" stop-color="#AD0B62"/>
+          </linearGradient>
+          <filter id="softHeroL" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="14"/>
+          </filter>
+          <g id="heroLettersL">
+            <path d="M100 350 L158 350 L158 600 L312 600 L312 350 L370 350 L370 660 L100 660 Z M312 660 L370 660 L470 740 L410 740 Z"/>
+            <path d="M470 350 L670 350 L670 408 L528 408 L528 471 L640 471 L640 529 L528 529 L528 592 L670 592 L670 650 L470 650 Z"/>
+            <path d="M860 350 L1046 350 L1046 650 L988 650 L988 408 L896 408 L804 650 L746 650 Z"/>
+            <path fill-rule="evenodd" d="M1136 350 L1194 350 L1194 460 L1350 460 L1350 650 L1136 650 Z M1194 510 L1300 510 L1300 600 L1194 600 Z"/>
+          </g>
+        </defs>
+        <use href="#heroLettersL" fill="#0EA5E9" opacity="0.35" filter="url(#softHeroL)" transform="translate(8 5)"/>
+        <use href="#heroLettersL" fill="#FF2D78" opacity="0.4" filter="url(#softHeroL)" transform="translate(-8 3)"/>
+        <use href="#heroLettersL" fill="url(#gHeroL)" stroke="rgba(30,8,50,0.2)" stroke-width="1.5"/>
+      </svg>
+      <p class="tag">Всё, чем ты управляешь: деньги, привычки, долги и планы. Без регистрации и облаков - данные остаются только у тебя</p>
+      <span class="cta">Открыть хаб →</span>
+    </section>
+    <section class="col teal">
+      <div><div class="lab">Приложение 01</div><div class="name">Траты</div></div>
+      <p class="desc">Трата за 3 секунды - и картина месяца собрана: категории, динамика и честные отчёты без таблиц</p>
+      <span class="status">Попробуй</span>
+    </section>
+    <section class="col amber">
+      <div><div class="lab">Приложение 02</div><div class="name">Привычки</div></div>
+      <p class="desc">21 день до результата: гибкие повторы, месяц на одном экране и напоминания в нужную минуту</p>
+      <span class="status">Новое</span>
+    </section>
+    <section class="col blue">
+      <div><div class="lab">Приложение 03</div><div class="name">Долговой аудит</div></div>
+      <p class="desc">Все долги на одной карте: приоритеты, переплаты и план закрытия по методу лавины</p>
+      <span class="status">Скоро</span>
+    </section>
+  </main>
+  <section class="road">
+    <span class="rlab">Скоро в ЦЕЛИ</span>
+    <a class="chip c1" href="https://mikhailvoronkov777-design.github.io/konverter/" target="_blank" rel="noopener">Конвертеры валют и мер</a>
+    <span class="chip c2">Планировщик поездок</span>
+    <span class="chip c3">Камера-переводчик</span>
+    <span class="chip c4">Текст-в-речь</span>
+    <span class="chip c5">Умные покупки</span>
+  </section>
+</body>
+</html>
