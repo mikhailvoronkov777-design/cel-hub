@@ -59,10 +59,19 @@
   .c3:hover { background:rgba(2,132,199,.14); border-color:rgba(2,132,199,.95); box-shadow:0 0 14px rgba(2,132,199,.25); }
   .c4:hover { background:rgba(161,98,7,.14); border-color:rgba(161,98,7,.95); box-shadow:0 0 14px rgba(161,98,7,.25); }
   .c5:hover { background:rgba(15,118,110,.14); border-color:rgba(15,118,110,.95); box-shadow:0 0 14px rgba(15,118,110,.25); }
+  a.band { text-decoration:none; cursor:pointer; color:inherit; transition:filter .18s, transform .18s; }
+  a.band:hover { filter:brightness(1.08); transform:translateY(-2px); }
+  a.band:hover .bar { box-shadow:0 0 24px rgba(0,0,0,.3); }
+  a.band:hover .status { background:rgba(255,255,255,.6); }
+  .theme-t { position:fixed; top:14px; right:14px; z-index:50; padding:7px 14px; border-radius:999px;
+    font:600 12px 'Segoe UI', Arial, sans-serif; cursor:pointer; color:#7C1FD6;
+    border:1px solid rgba(124,31,214,.5); background:rgba(255,255,255,.8); transition:.15s; }
+  .theme-t:hover { background:#fff; box-shadow:0 2px 14px rgba(124,31,214,.3); }
   footer { padding:14px 20px 20px; font-size:11px; opacity:.6; background:#FBF9FF; border-top:1px solid rgba(20,10,40,.1); text-align:center; }
 </style>
 </head>
 <body>
+  <button class="theme-t" onclick="try{localStorage.setItem('cel_theme','dark')}catch(e){};location.href='hub-m.html'">🌙 Тёмная</button>
   <section class="hero">
     <div class="kicker">Личная экосистема самоконтроля</div>
     <svg class="logo" viewBox="75 320 1300 450" role="img" aria-label="ЦЕЛЬ">
@@ -90,16 +99,16 @@
     <span class="cta">Открыть хаб →</span>
     <div class="pills"><span class="pill p1">Траты</span><span class="pill p2">Привычки</span><span class="pill p3">+5 в разработке</span></div>
   </section>
-  <section class="band teal cut-a">
+  <a class="band teal cut-a" href="../traty/">
     <div class="bar"></div>
     <div class="txt"><div class="lab">Приложение 01</div><h2>Траты</h2><p>Трата за 3 секунды: категории, динамика, честные итоги месяца</p></div>
     <span class="status">Доступно</span>
-  </section>
-  <section class="band amber cut-b">
+  </a>
+  <a class="band amber cut-b" href="../habit-tracker/">
     <div class="bar"></div>
     <div class="txt"><div class="lab">Приложение 02</div><h2>Привычки</h2><p>Гибкие повторы, месяц на экране, напоминания. Результат за 21 день</p></div>
     <span class="status">Новое</span>
-  </section>
+  </a>
   <section class="band blue cut-a">
     <div class="bar"></div>
     <div class="txt"><div class="lab">Приложение 03</div><h2>Долговой аудит</h2><p>Все долги на одной карте и план закрытия. Метод лавины</p></div>

@@ -14,8 +14,10 @@
 </style>
 <script>
 (function () {
+  var t = null;
+  try { t = localStorage.getItem('cel_theme'); } catch (e) {}
   var mobile = matchMedia('(max-width: 768px)').matches;
-  var light = matchMedia('(prefers-color-scheme: light)').matches;
+  var light = t === 'light';
   var page = mobile ? (light ? 'hub-m-light.html' : 'hub-m.html') : (light ? 'hub-v-light.html' : 'hub-v.html');
   location.replace(page);
 })();

@@ -48,9 +48,18 @@
   .c3:hover { background:rgba(103,232,249,.25); border-color:rgba(103,232,249,.95); box-shadow:0 0 16px rgba(103,232,249,.4); }
   .c4:hover { background:rgba(252,211,77,.25); border-color:rgba(252,211,77,.95); box-shadow:0 0 16px rgba(252,211,77,.4); }
   .c5:hover { background:rgba(94,234,212,.25); border-color:rgba(94,234,212,.95); box-shadow:0 0 16px rgba(94,234,212,.4); }
+  a.col { text-decoration:none; cursor:pointer; color:inherit; transition:filter .18s; }
+  a.col:hover { filter:brightness(1.18); }
+  a.col:hover::before { box-shadow:0 0 34px rgba(255,255,255,.4); }
+  a.col:hover .status { background:rgba(255,255,255,.16); }
+  .theme-t { position:fixed; top:14px; right:14px; z-index:50; padding:7px 14px; border-radius:999px;
+    font:600 12px 'Segoe UI', Arial, sans-serif; cursor:pointer; color:#C77DFF;
+    border:1px solid rgba(199,125,255,.5); background:rgba(11,10,20,.75); backdrop-filter:blur(6px); transition:.15s; }
+  .theme-t:hover { background:rgba(199,125,255,.18); box-shadow:0 0 14px rgba(199,125,255,.35); }
 </style>
 </head>
 <body>
+  <button class="theme-t" onclick="try{localStorage.setItem('cel_theme','light')}catch(e){};location.href='hub-v-light.html'">☀️ Светлая</button>
   <main>
     <section class="col hero">
       <div class="kicker">Личная экосистема самоконтроля</div>
@@ -77,16 +86,16 @@
       <p class="tag">Всё, чем ты управляешь: деньги, привычки, долги и планы. Без регистрации и облаков - данные остаются только у тебя</p>
       <span class="cta">Открыть хаб →</span>
     </section>
-    <section class="col teal">
+    <a class="col teal" href="../traty/">
       <div><div class="lab">Приложение 01</div><div class="name">Траты</div></div>
       <p class="desc">Трата за 3 секунды - и картина месяца собрана: категории, динамика и честные отчёты без таблиц</p>
       <span class="status">Попробуй</span>
-    </section>
-    <section class="col amber">
+    </a>
+    <a class="col amber" href="../habit-tracker/">
       <div><div class="lab">Приложение 02</div><div class="name">Привычки</div></div>
       <p class="desc">21 день до результата: гибкие повторы, месяц на одном экране и напоминания в нужную минуту</p>
       <span class="status">Новое</span>
-    </section>
+    </a>
     <section class="col blue">
       <div><div class="lab">Приложение 03</div><div class="name">Долговой аудит</div></div>
       <p class="desc">Все долги на одной карте: приоритеты, переплаты и план закрытия по методу лавины</p>
