@@ -7,25 +7,25 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { height:100%; }
   body { font-family:'Segoe UI', Arial, sans-serif; color:#EDE9F7; background:#07060D; display:flex; flex-direction:column; }
-  main { flex:1; display:flex; min-height:0; }
-  .col { flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:42px 36px; position:relative; }
+  main { flex:1; display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; grid-template-rows:1fr 1fr; min-height:0; }
+  .col { display:flex; flex-direction:column; justify-content:space-between; padding:26px 28px; position:relative; min-width:0; }
   .col + .col { border-left:1px solid rgba(255,255,255,.09); }
-  .hero { flex:1.4; background:
-    radial-gradient(720px 520px at 50% 112%, rgba(255,45,120,.42), rgba(162,77,255,.15) 48%, transparent 74%),
+  .hero { grid-row:1 / 3; background:
+    radial-gradient(620px 460px at 50% 112%, rgba(255,45,120,.42), rgba(162,77,255,.15) 48%, transparent 74%),
     linear-gradient(180deg,#0B0A14,#150F24);
-    justify-content:center; align-items:center; text-align:center; gap:16px; }
-  .kicker { font-size:13px; letter-spacing:5px; text-transform:uppercase; color:#B9A6E8; opacity:.85; }
-  .logo { width:88%; max-width:540px; height:auto; }
-  .tag { font-size:17px; color:#D8CFF2; opacity:.92; max-width:430px; line-height:1.5; }
-  .cta { margin-top:6px; padding:12px 34px; border-radius:999px; font-size:16px; font-weight:700; letter-spacing:.5px;
+    justify-content:center; align-items:center; text-align:center; gap:14px; }
+  .kicker { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:#B9A6E8; opacity:.85; }
+  .logo { width:82%; max-width:400px; height:auto; }
+  .tag { font-size:15px; color:#D8CFF2; opacity:.92; max-width:360px; line-height:1.5; }
+  .cta { margin-top:4px; padding:11px 30px; border-radius:999px; font-size:15px; font-weight:700; letter-spacing:.5px;
     color:#fff; background:linear-gradient(90deg,#FF2D78,#A24DFF); box-shadow:0 0 30px rgba(255,45,120,.5); }
-  .lab { font-size:12px; letter-spacing:4px; text-transform:uppercase; opacity:.6; }
-  .name { font-size:44px; font-weight:800; letter-spacing:1px; margin-top:8px; line-height:1.05; }
-  .desc { font-size:16px; opacity:.84; line-height:1.55; }
-  .status { align-self:flex-start; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:1px; border:1px solid; }
+  .lab { font-size:11px; letter-spacing:3px; text-transform:uppercase; opacity:.6; }
+  .name { font-size:27px; font-weight:800; letter-spacing:1px; margin-top:6px; line-height:1.05; }
+  .desc { font-size:13.5px; opacity:.84; line-height:1.5; }
+  .status { align-self:flex-start; padding:5px 12px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:1px; border:1px solid; }
   .teal { background:linear-gradient(180deg,#052623,#073B36); }
   .teal .name { color:#5EEAD4; } .teal .status { color:#5EEAD4; border-color:rgba(94,234,212,.5); background:rgba(94,234,212,.08); }
-  .teal::before, .amber::before, .blue::before, .violet::before { content:''; position:absolute; left:0; top:0; bottom:0; width:6px; }
+  .teal::before, .amber::before, .blue::before, .violet::before, .rose::before, .cyan::before { content:''; position:absolute; left:0; top:0; bottom:0; width:6px; }
   .teal::before { background:linear-gradient(180deg,#5EEAD4,#14B8A6); box-shadow:0 0 22px rgba(45,212,191,.55); }
   .violet { background:linear-gradient(180deg,#190B28,#251039); }
   .violet .name { color:#C77DFF; } .violet .status { color:#C77DFF; border-color:rgba(199,125,255,.5); background:rgba(199,125,255,.08); }
@@ -36,7 +36,13 @@
   .blue { background:linear-gradient(180deg,#0B1428,#122344); }
   .blue .name { color:#93C5FD; } .blue .status { color:#93C5FD; border-color:rgba(147,197,253,.5); background:rgba(147,197,253,.08); }
   .blue::before { background:linear-gradient(180deg,#93C5FD,#3B82F6); box-shadow:0 0 22px rgba(96,165,250,.5); }
-  .road { height:66px; display:flex; align-items:center; gap:10px; padding:0 36px; background:#0B0A14; border-top:1px solid rgba(255,255,255,.09); }
+  .rose { background:linear-gradient(180deg,#26091C,#3B0F2B); }
+  .rose .name { color:#FDA4AF; } .rose .status { color:#FDA4AF; border-color:rgba(253,164,175,.5); background:rgba(253,164,175,.08); }
+  .rose::before { background:linear-gradient(180deg,#FDA4AF,#E11D48); box-shadow:0 0 22px rgba(225,29,72,.5); }
+  .cyan { background:linear-gradient(180deg,#06222A,#0A3440); }
+  .cyan .name { color:#67E8F9; } .cyan .status { color:#67E8F9; border-color:rgba(103,232,249,.5); background:rgba(103,232,249,.08); }
+  .cyan::before { background:linear-gradient(180deg,#67E8F9,#0891B2); box-shadow:0 0 22px rgba(8,145,178,.5); }
+  .road { height:60px; display:flex; align-items:center; gap:10px; padding:0 30px; background:#0B0A14; border-top:1px solid rgba(255,255,255,.09); overflow-x:auto; }
   .rlab { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#B9A6E8; opacity:.7; margin-right:8px; white-space:nowrap; }
   .chip { padding:6px 13px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid; white-space:nowrap; }
   .c1 { color:#C77DFF; border-color:rgba(199,125,255,.45); background:rgba(199,125,255,.07); }
@@ -86,7 +92,7 @@
         <use href="#heroLetters" fill="#FF3E9D" opacity="0.5" filter="url(#softHero)"/>
         <use href="#heroLetters" fill="url(#gHero)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
       </svg>
-      <p class="tag">Всё, чем ты управляешь: деньги, привычки, долги и планы. Без регистрации и облаков - данные остаются только у тебя</p>
+      <p class="tag">Всё, чем ты управляешь: деньги, дела, привычки и гардероб. Без регистрации и облаков - данные остаются только у тебя</p>
       <span class="cta">Открыть хаб →</span>
     </section>
     <a class="col teal" href="../traty/">
@@ -104,19 +110,29 @@
       <p class="desc">Продиктуй задачу голосом - приложение само найдёт дату, время и важность: фокус дня и порядок в делах</p>
       <span class="status">Новое</span>
     </a>
+    <a class="col rose" href="../wardrobe/">
+      <div><div class="lab">Приложение 04</div><div class="name">Гардероб</div></div>
+      <p class="desc">Образ по погоде из твоих вещей: сценарии прогулки, офиса и поездок - вещи разложены по полкам, данные у тебя</p>
+      <span class="status">Новое</span>
+    </a>
+    <a class="col cyan" href="../konverter/">
+      <div><div class="lab">Приложение 05</div><div class="name">Конвертеры</div></div>
+      <p class="desc">Валюты и меры в одном окне: курсы обновляются по кнопке, расчёт за секунду, данные только у тебя</p>
+      <span class="status">Попробуй</span>
+    </a>
     <section class="col blue">
-      <div><div class="lab">Приложение 04</div><div class="name">Долговой аудит</div></div>
+      <div><div class="lab">Приложение 06</div><div class="name">Долговой аудит</div></div>
       <p class="desc">Все долги на одной карте: приоритеты, переплаты и план закрытия по методу лавины</p>
       <span class="status">Скоро</span>
     </section>
   </main>
   <section class="road">
     <span class="rlab">Скоро в ЦЕЛИ</span>
-    <a class="chip c1" href="https://mikhailvoronkov777-design.github.io/konverter/" target="_blank" rel="noopener">Конвертеры валют и мер</a>
     <span class="chip c2">Планировщик поездок</span>
     <span class="chip c3">Камера-переводчик</span>
     <span class="chip c4">Текст-в-речь</span>
     <span class="chip c5">Умные покупки</span>
+    <span class="chip c1">Ещё больше конвертеров</span>
   </section>
 </body>
 </html>
