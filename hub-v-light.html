@@ -27,8 +27,11 @@
   .status { align-self:flex-start; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:1px; border:1px solid; }
   .teal { background:linear-gradient(180deg,#D8F8F1,#AFF0E5); }
   .teal .name { color:#0B6B62; } .teal .status { color:#0B6B62; border-color:rgba(11,107,98,.5); background:rgba(11,107,98,.08); }
-  .teal::before, .amber::before, .blue::before { content:''; position:absolute; left:0; top:0; bottom:0; width:6px; }
+  .teal::before, .amber::before, .blue::before, .violet::before { content:''; position:absolute; left:0; top:0; bottom:0; width:6px; }
   .teal::before { background:linear-gradient(180deg,#2DD4BF,#0D9488); box-shadow:0 0 20px rgba(13,148,136,.6); }
+  .violet { background:linear-gradient(180deg,#EFE1FD,#DFC9F7); }
+  .violet .name { color:#6B1FB8; } .violet .status { color:#6B1FB8; border-color:rgba(107,31,184,.5); background:rgba(107,31,184,.08); }
+  .violet::before { background:linear-gradient(180deg,#A855F7,#7C1FD6); box-shadow:0 0 20px rgba(124,31,214,.55); }
   .amber { background:linear-gradient(180deg,#FDEEB8,#FAE08A); }
   .amber .name { color:#8A5306; } .amber .status { color:#8A5306; border-color:rgba(138,83,6,.5); background:rgba(138,83,6,.08); }
   .amber::before { background:linear-gradient(180deg,#FBBF24,#D97706); box-shadow:0 0 20px rgba(217,119,6,.55); }
@@ -99,8 +102,13 @@
       <p class="desc">21 день до результата: гибкие повторы, месяц на одном экране и напоминания в нужную минуту</p>
       <span class="status">Новое</span>
     </a>
+    <a class="col violet" href="../planner/">
+      <div><div class="lab">Приложение 03</div><div class="name">Планировщик</div></div>
+      <p class="desc">Продиктуй задачу голосом - приложение само найдёт дату, время и важность: фокус дня и порядок в делах</p>
+      <span class="status">Новое</span>
+    </a>
     <section class="col blue">
-      <div><div class="lab">Приложение 03</div><div class="name">Долговой аудит</div></div>
+      <div><div class="lab">Приложение 04</div><div class="name">Долговой аудит</div></div>
       <p class="desc">Все долги на одной карте: приоритеты, переплаты и план закрытия по методу лавины</p>
       <span class="status">Скоро</span>
     </section>
