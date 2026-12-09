@@ -2,14 +2,15 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ЦЕЛЬ - хаб (смартфон, тёмная)</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Segoe UI', Arial, sans-serif; background:#0B0A14; color:#EDE9F7; min-height:100vh; width:430px; }
-  .hero { min-height:46vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; padding:28px 22px;
+  html { touch-action: manipulation; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:#0B0A14; color:#EDE9F7; min-height:100vh; width:100%; max-width:430px; margin:0 auto; }
+  .hero { min-height:46vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; padding:64px 22px 28px;
     background: radial-gradient(560px 420px at 50% 115%, rgba(255,45,120,.42), rgba(162,77,255,.14) 48%, transparent 74%),
-                linear-gradient(180deg,#0B0A14,#150F24); }
+                linear-gradient(180deg,#0B0A14,#150F24); position:relative; }
   .kicker { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#B9A6E8; opacity:.85; }
   .logo { width:min(86%, 380px); height:auto; }
   .tag { font-size:14px; color:#D8CFF2; opacity:.9; text-align:center; max-width:320px; line-height:1.5; }
@@ -73,9 +74,9 @@
   a.band:hover { filter:brightness(1.18); transform:translateY(-2px); }
   a.band:hover .bar { box-shadow:0 0 30px rgba(255,255,255,.35); }
   a.band:hover .status { background:rgba(255,255,255,.16); }
-  .theme-t { position:fixed; top:14px; right:14px; z-index:50; padding:7px 14px; border-radius:999px;
+  .theme-t { position:absolute; top:14px; right:14px; z-index:50; padding:7px 14px; border-radius:999px;
     font:600 12px 'Segoe UI', Arial, sans-serif; cursor:pointer; color:#C77DFF;
-    border:1px solid rgba(199,125,255,.5); background:rgba(11,10,20,.75); backdrop-filter:blur(6px); transition:.15s; }
+    border:1px solid rgba(199,125,255,.5); background:rgba(11,10,20,.75); backdrop-filter:blur(6px); transition:.15s; touch-action:manipulation; }
   .theme-t:hover { background:rgba(199,125,255,.18); box-shadow:0 0 14px rgba(199,125,255,.35); }
   footer { padding:14px 20px 20px; font-size:11px; opacity:.55; background:#0B0A14; border-top:1px solid rgba(255,255,255,.06); text-align:center; }
 </style>

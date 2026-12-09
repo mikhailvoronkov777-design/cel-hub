@@ -2,16 +2,17 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ЦЕЛЬ - хаб (смартфон, светлая неон)</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Segoe UI', Arial, sans-serif; background:#FBF9FF; color:#1D1230; min-height:100vh; width:430px; }
-  .hero { min-height:46vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; padding:28px 22px;
+  html { touch-action: manipulation; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:#FBF9FF; color:#1D1230; min-height:100vh; width:100%; max-width:430px; margin:0 auto; }
+  .hero { min-height:46vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; padding:64px 22px 28px;
     background: radial-gradient(560px 420px at 50% 115%, rgba(255,45,120,.2), transparent 72%),
                 radial-gradient(420px 340px at 6% 0%, rgba(124,31,214,.15), transparent 70%),
                 radial-gradient(400px 320px at 96% 2%, rgba(14,165,233,.13), transparent 70%),
-                linear-gradient(180deg,#FBF9FF,#EDE2FA); }
+                linear-gradient(180deg,#FBF9FF,#EDE2FA); position:relative; }
   .kicker { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#7C1FD6; opacity:.95; }
   .logo { width:min(86%, 380px); height:auto; }
   .tag { font-size:14px; color:#43305E; opacity:.96; text-align:center; max-width:320px; line-height:1.5; }
@@ -75,9 +76,9 @@
   a.band:hover { filter:brightness(1.08); transform:translateY(-2px); }
   a.band:hover .bar { box-shadow:0 0 24px rgba(0,0,0,.3); }
   a.band:hover .status { background:rgba(255,255,255,.6); }
-  .theme-t { position:fixed; top:14px; right:14px; z-index:50; padding:7px 14px; border-radius:999px;
+  .theme-t { position:absolute; top:14px; right:14px; z-index:50; padding:7px 14px; border-radius:999px;
     font:600 12px 'Segoe UI', Arial, sans-serif; cursor:pointer; color:#7C1FD6;
-    border:1px solid rgba(124,31,214,.5); background:rgba(255,255,255,.8); transition:.15s; }
+    border:1px solid rgba(124,31,214,.5); background:rgba(255,255,255,.8); transition:.15s; touch-action:manipulation; }
   .theme-t:hover { background:#fff; box-shadow:0 2px 14px rgba(124,31,214,.3); }
   footer { padding:14px 20px 20px; font-size:11px; opacity:.6; background:#FBF9FF; border-top:1px solid rgba(20,10,40,.1); text-align:center; }
 </style>
